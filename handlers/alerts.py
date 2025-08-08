@@ -12,8 +12,7 @@ router = Router()
 async def set_alert(message: Message):
     # Use regex to parse /alert <asset> <condition> <value>
     pattern = r"^/alert\s+(\w+)\s*([<>])\s*(\d+\.?\d*)$"
-    match = re.match(pattern, message.text.strip()) 
-    
+    match = re.match(pattern, message.text.strip())
 
     if match:
         asset, condition, value = match.groups()
@@ -24,3 +23,17 @@ async def set_alert(message: Message):
         await message.answer(
             "فرمت نادرست! مثال: /alert btc >110000 یا /alert dollar <85000"
         )
+
+
+@router.message(Command("list_alerts"))
+async def list_alerts(message: Message):
+    alerts = get_user_alerts(message.from_user.id)
+    if alerts:
+        response = "📋 هشدارهای فعال شما:\n"
+        for alert in alerts:
+            response += (
+                f"- {alert['asset'].upper()} {alert['condition']} {alert['value']}\n"
+            )
+        await message.answer(response)
+    else:
+        await message.answer("هیچ هشداری تنظیم نشده است.")

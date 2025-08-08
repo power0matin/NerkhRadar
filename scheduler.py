@@ -1,7 +1,7 @@
 import asyncio
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from aiogram import Bot
-from database import get_all_users
+from database import get_all_users, get_user_alerts
 from utils.data_fetcher import get_dollar_price, get_crypto_price
 from utils.pdf_generator import generate_weekly_report
 
@@ -20,7 +20,9 @@ async def send_daily_report(bot: Bot):
 async def check_alerts(bot: Bot):
     users = get_all_users()
     for user in users:
-        alerts = user.get("alerts", [])
+        alerts = get_user_alerts(
+            user["id"]
+        )  # Use get_user_alerts instead of user["alerts"]
         for alert in alerts:
             current_price = (
                 await get_dollar_price()
