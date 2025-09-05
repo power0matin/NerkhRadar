@@ -8,7 +8,7 @@ from database import init_db
 
 logging.basicConfig(level=logging.INFO)
 
-Bot_TOKEN = "YOUR_BOT_TOKEN"
+API_TOKEN = "7208894894:AAEatAs18BWXinxYKNwwRTln9XU7q0x651o"
 
 bot = Bot(token=Bot_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
