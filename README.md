@@ -1,175 +1,192 @@
-# NerkhRadar 📊
+# 📊 NerkhRadar
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
-![aiogram](https://img.shields.io/badge/aiogram-3.8.0-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-![Status](https://img.shields.io/badge/Status-Active-green)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python" />
+  <img src="https://img.shields.io/badge/aiogram-3.8.0-brightgreen" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow" />
+  <img src="https://img.shields.io/badge/Status-Active-green" />
+</p>
 
-**NerkhRadar** (نرخ‌ردار) is a powerful Telegram bot built with Python and `aiogram` to deliver real-time market data for dollar, gold, and cryptocurrencies. With features like price alerts, daily/weekly reports, price history, charts, and currency conversion, NerkhRadar keeps you informed about market trends. It also includes a Flask-based web app for price visualization. Designed for modularity and extensibility, NerkhRadar is your go-to tool for market monitoring.
+**NerkhRadar** (نرخ‌ردار) is a powerful **Telegram bot** built with Python and `aiogram` to deliver **real-time market data** for dollar 💵, gold 🪙, and cryptocurrencies 🪙.
+It includes features like **price alerts**, **daily/weekly reports**, **charts**, **price history**, and a **Flask web app** for visualization — all in a modular and extensible architecture.
+
 
 ## 🚀 Features
 
-| Command                                 | Description                                                                                                     |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
-| `/dollar`                               | Get real-time dollar price in Toman (from [tgju.org](https://www.tgju.org/)).                                   |
-| `/gold`                                 | View prices for gram of gold, gold coin, and global ounce.                                                      |
-| `/crypto`                               | List prices for popular cryptocurrencies (BTC, ETH, SOL) via [CoinGecko API](https://www.coingecko.com/en/api). |
-| `/coin <symbol>`                        | Get the price of a specific cryptocurrency (e.g., `/coin btc`).                                                 |
-| `/chart <asset> <daily                  | weekly>`                                                                                                        | Generate and send a price chart using Matplotlib. |
-| `/history <asset>`                      | Display price history for the past 7 days.                                                                      |
-| `/convert <amount> <asset> to <target>` | Convert between currencies (e.g., `/convert 100 usdt to toman`).                                                |
-| `/alert <asset> <condition> <value>`    | Set custom price alerts (e.g., `/alert btc >110000`).                                                           |
-| `/settings`                             | Manage user preferences (currency, report time, crypto list).                                                   |
-| `/settime HH:MM`                        | Set custom time for daily reports.                                                                              |
-| `/setcurrency <toman                    | dollar                                                                                                          | tether>`                                          | Set preferred currency. |
-| `/setcrypto <coin1,coin2,...>`          | Customize cryptocurrency watchlist.                                                                             |
+| Command                                 | Description                                                                                  |
+| --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `/dollar`                               | Real-time dollar price in Toman (from [tgju.org](https://www.tgju.org/)).                    |
+| `/gold`                                 | Prices for gram of gold, gold coin, and global ounce.                                        |
+| `/crypto`                               | Cryptocurrency prices (BTC, ETH, SOL) via [CoinGecko API](https://www.coingecko.com/en/api). |
+| `/coin <symbol>`                        | Price of a specific coin (e.g., `/coin btc`).                                                |
+| `/chart <asset> <daily/weekly>`         | Generate and send a chart using Matplotlib.                                                  |
+| `/history <asset>`                      | Price history for the past 7 days.                                                           |
+| `/convert <amount> <asset> to <target>` | Convert between currencies (e.g., `/convert 100 usdt to toman`).                             |
+| `/alert <asset> <condition> <value>`    | Set custom alerts (e.g., `/alert btc >110000`).                                              |
+| `/settings`                             | Manage preferences (currency, report time, crypto list).                                     |
+| `/settime HH:MM`                        | Set custom time for daily reports.                                                           |
+| `/setcurrency <toman/dollar/tether>`    | Set preferred currency.                                                                      |
+| `/setcrypto <coin1,coin2,...>`          | Customize watchlist.                                                                         |
 
-### Additional Features
+✨ **Extra capabilities:**
 
-- **Daily Reports**: Automated market updates at 14:00 (configurable via `/settime`).
-- **Price Alerts**: Notifies for >3% price changes or custom thresholds, checked every 5 minutes.
-- **Weekly PDF Reports**: Summarizes market data in a downloadable PDF.
-- **Web App**: Flask-based dashboard for price visualization at `http://localhost:5000`.
+* 🕒 Daily reports at configurable time
+* 📢 Alerts for >3% price changes or custom values
+* 📊 Weekly PDF reports
+* 🌐 Flask-based dashboard (`http://localhost:5000`)
+
 
 ## 📂 Project Structure
 
 ```plaintext
 nerkhradar/
-├── bot.py              # Main bot logic for NerkhRadar
-├── handlers/           # Command handlers
-│   ├── commands.py     # Price commands (/dollar, /gold, /crypto, /coin)
-│   ├── alerts.py       # Price alert management
-│   ├── charts.py       # Chart generation
-│   ├── history.py      # Price history
-│   ├── conversions.py  # Currency conversion
-│   ├── settings.py     # User settings
-├── utils/              # Utility functions
-│   ├── data_fetcher.py # Data fetching (APIs, web scraping)
-│   ├── pdf_generator.py# PDF report generation
-├── scheduler.py        # Scheduling for reports and alerts
-├── database.py         # SQLite database management
-├── templates/          # HTML templates
+├── bot.py               # Main bot logic
+├── handlers/            # Command handlers
+│   ├── commands.py      # /dollar, /gold, /crypto, /coin
+│   ├── alerts.py        # Price alerts
+│   ├── charts.py        # Chart generation
+│   ├── history.py       # Price history
+│   ├── conversions.py   # Currency conversion
+│   ├── settings.py      # User settings
+├── utils/
+│   ├── data_fetcher.py  # APIs & scraping
+│   ├── pdf_generator.py # PDF report generation
+├── scheduler.py         # Task scheduling
+├── database.py          # SQLite management
+├── templates/
 │   ├── report_template.html
-├── web/                # Flask web app
-│   ├── app.py
-├── requirements.txt    # Dependencies
-├── README.md           # Project documentation
-├── TODO.md             # Development tasks
+├── web/
+│   ├── app.py           # Flask web app
+├── requirements.txt
+├── README.md
+├── TODO.md
 ```
+
 
 ## 🛠️ Installation
 
 ### Prerequisites
 
-- Python 3.8+
-- Git
-- Telegram bot token (from [BotFather](https://t.me/BotFather))
+* Python 3.8+
+* Git
+* Telegram bot token (from [BotFather](https://t.me/BotFather))
 
 ### Steps
 
-1. **Clone the Repository**:
+```bash
+# 1. Clone the repository
+git clone https://github.com/power0matin/nerkhradar.git
+cd nerkhradar
 
-   ```bash
-   git clone https://github.com/power0matin/nerkhradar.git
-   cd ~/nerkhradar
-   ```
+# 2. Create a virtual environment
+python -m venv venv
+source venv/bin/activate    # Windows: venv\Scripts\activate
 
-2. **Create a Virtual Environment**:
+# 3. Install dependencies
+pip install -r requirements.txt
 
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
+# 4. Configure bot
+# Replace YOUR_TELEGRAM_BOT_TOKEN in bot.py with your actual token
 
-3. **Install Dependencies**:
+# 5. Run the bot
+python bot.py
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Optional — **Run the web app**:
 
-4. **Configure NerkhRadar**:
+```bash
+cd web
+python app.py
+```
 
-   - Replace `YOUR_TELEGRAM_BOT_TOKEN` in `bot.py` with your Telegram bot token.
+Visit: [http://localhost:5000](http://localhost:5000)
 
-5. **Run NerkhRadar**:
-
-   ```bash
-   python bot.py
-   ```
-
-6. **Run the Web App** (optional):
-   ```bash
-   cd web
-   python app.py
-   ```
-   Access the web app at `http://localhost:5000`.
 
 ## 📚 Dependencies
 
-Key dependencies (full list in `requirements.txt`):
+Main packages:
 
-- `aiogram==3.8.0`: Telegram bot framework
-- `aiohttp==3.9.5`: Asynchronous HTTP requests
-- `beautifulsoup4==4.12.3`: Web scraping
-- `matplotlib==3.9.1`: Chart generation
-- `fpdf==1.7.2`: PDF generation
-- `apscheduler==3.10.4`: Task scheduling
-- `flask==3.0.3`: Web app framework
+* `aiogram==3.8.0` — Telegram bot framework
+* `aiohttp==3.9.5` — Async HTTP requests
+* `beautifulsoup4==4.12.3` — Web scraping
+* `matplotlib==3.9.1` — Chart generation
+* `fpdf==1.7.2` — PDF generation
+* `apscheduler==3.10.4` — Scheduling
+* `flask==3.0.3` — Web app
+
+See `requirements.txt` for the full list.
+
 
 ## 🌐 Data Sources
 
-- **Dollar & Gold**: Scraped from [tgju.org](https://www.tgju.org/) (update selectors in `data_fetcher.py` as needed).
-- **Cryptocurrencies**: Fetched from [CoinGecko API](https://www.coingecko.com/en/api) (free, no authentication required).
-- **News**: Planned for future implementation (e.g., scraping Bloomberg).
+* 💵 **Dollar & Gold** → [tgju.org](https://www.tgju.org/) (scraping via `data_fetcher.py`)
+* 🪙 **Crypto** → [CoinGecko API](https://www.coingecko.com/en/api) (no auth required)
+* 📰 **News** → planned (Bloomberg & other sources)
+
 
 ## ⚙️ Usage
 
-1. **Start NerkhRadar**:
+### 1. Start the bot
 
-   - Run `python bot.py` to launch the Telegram bot.
-   - Interact via commands (e.g., `/dollar`, `/chart btc daily`).
+Run:
 
-2. **Web App**:
+```bash
+python bot.py
+```
 
-   - Run `python web/app.py` to start the Flask app.
-   - View real-time prices in your browser at `http://localhost:5000`.
+Then use commands like `/dollar` or `/chart btc daily`.
 
-3. **Database**:
-   - User settings and alerts are stored in `bot.db` (SQLite).
-   - Automatically initialized on first run.
+### 2. Web dashboard
+
+```bash
+python web/app.py
+```
+
+View real-time market data on your browser.
+
+### 3. Database
+
+* All settings and alerts stored in `bot.db` (SQLite)
+* Auto-initialized on first run.
+
 
 ## 🔍 Notes
 
 <details>
-<summary>Important Considerations</summary>
+<summary>📌 Important Considerations</summary>
 
-- **Web Scraping**: The `tgju.org` selectors in `data_fetcher.py` are placeholders. Inspect the site’s HTML and update selectors for reliability.
-- **Language Support**: Persian is default; English support is planned (see `TODO.md`).
-- **Android App**: Not implemented but can be developed using Kivy or Flutter.
-- **Rate Limits**: CoinGecko API has rate limits; avoid excessive calls.
-- **Error Handling**: Add robust error handling for production use.
+* 🧭 **Scraping**: Update `tgju.org` selectors if page structure changes.
+* 🌍 **Language**: Persian is default; English support planned.
+* 📱 **Mobile app**: Future plan (e.g., with Kivy or Flutter).
+* ⏳ **Rate limits**: CoinGecko API has call limits.
+* 🛡 **Error handling**: Add robust handling in production.
 
 </details>
 
+
 ## 🤝 Contributing
 
-Contributions to NerkhRadar are welcome! To contribute:
+Contributions are welcome 🧑‍💻
 
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature-name`).
-3. Commit changes (`git commit -m "Add feature"`).
-4. Push to the branch (`git push origin feature-name`).
-5. Open a pull request.
+1. Fork the repo
+2. Create a branch `git checkout -b feature-name`
+3. Commit changes `git commit -m "Add feature"`
+4. Push `git push origin feature-name`
+5. Open a Pull Request
 
-Check [TODO.md](docs/TODO.md) for open tasks and feature ideas.
+See [`TODO.md`](docs/TODO.md) for open tasks.
+
 
 ## 📜 License
 
-NerkhRadar is licensed under the [Apache-2.0 license](LICENSE).
+This project is licensed under the [Apache-2.0 License](LICENSE).
+
 
 ## 📬 Contact
 
-For issues or suggestions, open an issue on GitHub or contact [matinshahabadi3@gmail.com](mailto:matinshahabadi3@gmail.com).
+📧 [matinshahabadi3@gmail.com](mailto:matinshahabadi3@gmail.com)
+⭐ [GitHub Repository](https://github.com/power0matin/NerkhRadar)
 
-⭐ **Star NerkhRadar on GitHub** if you find it useful!  
-🔗 [View on GitHub](https://github.com/power0matin/NerkhRadar)
+> 🌟 **Star this repo** if you find it useful and want to support the project!
+
+
