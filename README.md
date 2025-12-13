@@ -1,4 +1,3 @@
-<img width="368" height="505" alt="image" src="https://github.com/user-attachments/assets/19631ed6-adbf-48c2-baf4-498d1925bed2" /># 📊 NerkhRadar
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python" />
