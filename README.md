@@ -1,4 +1,4 @@
-# 📊 NerkhRadar
+<img width="368" height="505" alt="image" src="https://github.com/user-attachments/assets/19631ed6-adbf-48c2-baf4-498d1925bed2" /># 📊 NerkhRadar
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python" />
@@ -184,7 +184,13 @@ This project is licensed under the [Apache-2.0 License](LICENSE).
 
 ## 📬 Contact
 
-📧 [matinshahabadi3@gmail.com](mailto:matinshahabadi3@gmail.com)
+**Matin Shahabadi (متین شاه‌آبادی / متین شاه آبادی)**
+
+* Website: [matinshahabadi.ir](https://matinshahabadi.ir)
+* Email: [me@matinshahabadi.ir](mailto:me@matinshahabadi.ir)
+* GitHub: [power0matin](https://github.com/power0matin)
+* LinkedIn: [matin-shahabadi](https://www.linkedin.com/in/matin-shahabadi)
+* 
 ⭐ [GitHub Repository](https://github.com/power0matin/NerkhRadar)
 
 > 🌟 **Star this repo** if you find it useful and want to support the project!
