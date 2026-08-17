@@ -74,6 +74,17 @@ nerkhradar/
 
 ```bash
 # 1. Clone the repository
+
+<!-- repo-badges:start -->
+<p align="center">
+  <a href="https://hits.sh/github.com/power0matin/NerkhRadar/"><img src="https://hits.sh/github.com/power0matin/NerkhRadar.svg?style=flat-square&amp;label=Views&amp;labelColor=18181B&amp;color=0EA5E9&amp;logo=github" alt="Repository Views"/></a>
+  <a href="https://github.com/power0matin/NerkhRadar/stargazers"><img src="https://img.shields.io/github/stars/power0matin/NerkhRadar?style=flat-square&amp;label=Stars&amp;labelColor=18181B&amp;color=F59E0B&amp;logo=github&amp;logoColor=white" alt="GitHub Stars"/></a>
+  <a href="https://github.com/power0matin/NerkhRadar/forks"><img src="https://img.shields.io/github/forks/power0matin/NerkhRadar?style=flat-square&amp;label=Forks&amp;labelColor=18181B&amp;color=6366F1&amp;logo=github&amp;logoColor=white" alt="GitHub Forks"/></a>
+  <a href="https://github.com/power0matin/NerkhRadar/issues"><img src="https://img.shields.io/github/issues/power0matin/NerkhRadar?style=flat-square&amp;label=Issues&amp;labelColor=18181B&amp;color=22C55E&amp;logo=github&amp;logoColor=white" alt="GitHub Issues"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/power0matin/NerkhRadar?style=flat-square&amp;label=License&amp;labelColor=18181B&amp;color=EF4444&amp;logo=github&amp;logoColor=white" alt="GitHub License"/></a>
+</p>
+<!-- repo-badges:end -->
+
 git clone https://github.com/power0matin/nerkhradar.git
 cd nerkhradar
 
@@ -193,5 +204,3 @@ This project is licensed under the [Apache-2.0 License](LICENSE).
 ⭐ [GitHub Repository](https://github.com/power0matin/NerkhRadar)
 
 > 🌟 **Star this repo** if you find it useful and want to support the project!
-
-
