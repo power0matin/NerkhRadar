@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python" />
   <img src="https://img.shields.io/badge/aiogram-3.8.0-brightgreen" />
@@ -8,7 +7,6 @@
 
 **NerkhRadar** (نرخ‌ردار) is a powerful **Telegram bot** built with Python and `aiogram` to deliver **real-time market data** for dollar 💵, gold 🪙, and cryptocurrencies 🪙.
 It includes features like **price alerts**, **daily/weekly reports**, **charts**, **price history**, and a **Flask web app** for visualization — all in a modular and extensible architecture.
-
 
 ## 🚀 Features
 
@@ -33,7 +31,6 @@ It includes features like **price alerts**, **daily/weekly reports**, **charts**
 * 📢 Alerts for >3% price changes or custom values
 * 📊 Weekly PDF reports
 * 🌐 Flask-based dashboard (`http://localhost:5000`)
-
 
 ## 📂 Project Structure
 
@@ -61,7 +58,6 @@ nerkhradar/
 ├── TODO.md
 ```
 
-
 ## 🛠️ Installation
 
 ### Prerequisites
@@ -73,7 +69,7 @@ nerkhradar/
 ### Steps
 
 ```bash
-# 1. Clone the repository
+<h1 align="center">1. Clone the repository</h1>
 
 <!-- repo-badges:start -->
 <p align="center">
@@ -111,7 +107,6 @@ python app.py
 
 Visit: [http://localhost:5000](http://localhost:5000)
 
-
 ## 📚 Dependencies
 
 Main packages:
@@ -126,13 +121,11 @@ Main packages:
 
 See `requirements.txt` for the full list.
 
-
 ## 🌐 Data Sources
 
 * 💵 **Dollar & Gold** → [tgju.org](https://www.tgju.org/) (scraping via `data_fetcher.py`)
 * 🪙 **Crypto** → [CoinGecko API](https://www.coingecko.com/en/api) (no auth required)
 * 📰 **News** → planned (Bloomberg & other sources)
-
 
 ## ⚙️ Usage
 
@@ -159,7 +152,6 @@ View real-time market data on your browser.
 * All settings and alerts stored in `bot.db` (SQLite)
 * Auto-initialized on first run.
 
-
 ## 🔍 Notes
 
 <details>
@@ -173,7 +165,6 @@ View real-time market data on your browser.
 
 </details>
 
-
 ## 🤝 Contributing
 
 Contributions are welcome 🧑‍💻
@@ -186,11 +177,9 @@ Contributions are welcome 🧑‍💻
 
 See [`TODO.md`](docs/TODO.md) for open tasks.
 
-
 ## 📜 License
 
 This project is licensed under the [Apache-2.0 License](LICENSE).
-
 
 ## 📬 Contact
 
@@ -204,3 +193,19 @@ This project is licensed under the [Apache-2.0 License](LICENSE).
 ⭐ [GitHub Repository](https://github.com/power0matin/NerkhRadar)
 
 > 🌟 **Star this repo** if you find it useful and want to support the project!
+
+<!-- Copy-paste in your Readme.md file -->
+<p align="center">
+  <a href="https://next.ossinsight.io/widgets/official/analyze-repo-stars-history?repo_id=1031258005" target="_blank" style="display: block" align="center">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/analyze-repo-stars-history/thumbnail.png?repo_id=1031258005&amp;image_size=auto&amp;color_scheme=dark" width="721" height="auto">
+      <img alt="Star History of power0matin/NerkhRadar" src="https://next.ossinsight.io/widgets/official/analyze-repo-stars-history/thumbnail.png?repo_id=1031258005&amp;image_size=auto&amp;color_scheme=light" width="721" height="auto">
+    </picture>
+  </a>
+</p>
+
+<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+
+<p align="center">
+  Created by <a href="https://github.com/power0matin">power0matin</a>
+</p>
