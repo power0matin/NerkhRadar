@@ -189,10 +189,6 @@ This project is licensed under the [Apache-2.0 License](LICENSE).
 * Email: [me@matinshahabadi.ir](mailto:me@matinshahabadi.ir)
 * GitHub: [power0matin](https://github.com/power0matin)
 * LinkedIn: [matin-shahabadi](https://www.linkedin.com/in/matin-shahabadi)
-* 
-⭐ [GitHub Repository](https://github.com/power0matin/NerkhRadar)
-
-> 🌟 **Star this repo** if you find it useful and want to support the project!
 
 <!-- Copy-paste in your Readme.md file -->
 <p align="center">
