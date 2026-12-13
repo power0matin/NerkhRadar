@@ -93,8 +93,10 @@ pip install -r requirements.txt
 
 # 4. Configure the bot token (never commit .env)
 cp .env.example .env
-# Edit .env and set TELEGRAM_BOT_TOKEN, then export it before running:
-export TELEGRAM_BOT_TOKEN="your-token-here"
+# Edit .env and set TELEGRAM_BOT_TOKEN, then load it into the shell:
+set -a
+source .env
+set +a
 
 # 5. Run the bot
 python bot.py
