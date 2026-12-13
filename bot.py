@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 from aiogram import Bot, Dispatcher
 from aiogram.fsm.storage.memory import MemoryStorage
 from handlers import commands, alerts, charts, history, conversions, settings
@@ -8,9 +9,11 @@ from database import init_db
 
 logging.basicConfig(level=logging.INFO)
 
-API_TOKEN = "7208894894:AAEatAs18BWXinxYKNwwRTln9XU7q0x651o"
+API_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+if not API_TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN environment variable is required")
 
-bot = Bot(token=Bot_TOKEN)
+bot = Bot(token=API_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
 
 
