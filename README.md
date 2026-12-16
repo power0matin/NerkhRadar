@@ -8,6 +8,10 @@
 **NerkhRadar** (نرخ‌ردار) is a powerful **Telegram bot** built with Python and `aiogram` to deliver **real-time market data** for dollar 💵, gold 🪙, and cryptocurrencies 🪙.
 It includes features like **price alerts**, **daily/weekly reports**, **charts**, **price history**, and a **Flask web app** for visualization — all in a modular and extensible architecture.
 
+<p align="center">
+  <a href="https://matinshahabadi.ir/projects/nerkhradar/"><img src="https://img.shields.io/badge/Portfolio-View%20project-0EA5E9?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="View project on Matin Shahabadi's portfolio"></a>
+</p>
+
 ## 🚀 Features
 
 | Command                                 | Description                                                                                  |
